@@ -1,4 +1,4 @@
-/* ConnectPlus — interaction & motion controller
+/* ConnectPlus, interaction & motion controller
    Mobile navigation, scroll reveals, staggered mockups, carousel,
    insights filter, contact form. No animation libraries. */
 
@@ -227,16 +227,16 @@
         "Name: " + data["full-name"],
         "Work email: " + data["work-email"],
         "Company: " + data["company"],
-        "Website: " + (data["website"] || "—"),
+        "Website: " + (data["website"] || "not provided"),
         "Looking to improve: " + data["improve"],
         "",
         "Message:",
-        data["message"] || "—"
+        data["message"] || "not provided"
       ].join("\n");
 
       var mailto =
         "mailto:" + CONTACT_EMAIL +
-        "?subject=" + encodeURIComponent("ConnectPlus enquiry — " + data["company"]) +
+        "?subject=" + encodeURIComponent("ConnectPlus enquiry, " + data["company"]) +
         "&body=" + encodeURIComponent(body);
 
       window.location.href = mailto;
@@ -244,7 +244,7 @@
       if (status) {
         status.textContent =
           "Thank you, " + data["full-name"].split(" ")[0] +
-          ". Your enquiry is ready in your email app — press send and it reaches us directly. If nothing opened, email " +
+          ". Your enquiry is ready in your email app, press send and it reaches us directly. If nothing opened, email " +
           CONTACT_EMAIL + ".";
         status.classList.add("is-visible");
         status.setAttribute("role", "status");

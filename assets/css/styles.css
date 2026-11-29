@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ConnectPlus — Design System
+   ConnectPlus Design System
    Premium SaaS × Strategic Consulting
    ========================================================================== */
 
@@ -10,7 +10,7 @@
   --slate-blue: #263b49;
   --soft: #f3f7f8;
   --pale: #ddf5f7;
-  --muted: #647681;
+  --muted: #5c6e79;
   --border: #e3eaed;
 
   --slate-deep: #0d1218;
@@ -741,7 +741,7 @@ section { position: relative; }
 .process-step p { font-size: 0.84rem; line-height: 1.6; color: rgba(255, 255, 255, 0.62); }
 .process-step--last .dot { background: var(--cyan); color: var(--slate); border-color: var(--cyan); }
 
-/* circle marker on the handover step — emphasises where responsibility moves */
+/* circle marker on the handover step, emphasises where responsibility moves */
 .process-step--last .dot::after {
   content: "";
   position: absolute;
@@ -1732,13 +1732,13 @@ section { position: relative; }
 /* Straight directional arrow */
 .gfx-arrow { width: 54px; height: 18px; }
 
-/* Dashed / dotted trail arrow — connects two related things */
+/* Dashed / dotted trail arrow, connects two related things */
 .gfx-dash { width: 78px; height: 22px; }
 
-/* Pop-art arrow with dotted trail — directional emphasis */
+/* Pop-art arrow with dotted trail, directional emphasis */
 .gfx-pop { width: 116px; height: 60px; color: var(--cyan); }
 
-/* Lamp motif — only where the content is about ideas, insight or strategy */
+/* Lamp motif, only where the content is about ideas, insight or strategy */
 .gfx-lamp {
   width: 40px;
   height: 40px;
@@ -1750,7 +1750,7 @@ section { position: relative; }
 .bg-deep .gfx-lamp,
 .cta-band .gfx-lamp { color: var(--cyan); }
 
-/* Circle marker — highlights a keyword without hiding it */
+/* Circle marker, highlights a keyword without hiding it */
 .marked { position: relative; display: inline-block; }
 .marked-ring {
   position: absolute;
@@ -1810,7 +1810,7 @@ section { position: relative; }
 }
 
 /* ==========================================================================
-   Compact infographic — placed below the text, never beside it
+   Compact infographic, placed below the text, never beside it
    ========================================================================== */
 
 .mini-flow {
