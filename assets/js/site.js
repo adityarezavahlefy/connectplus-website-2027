@@ -135,6 +135,112 @@
     stage.addEventListener("focusout", start);
   });
 
+  /* ---------- Process rail: draw with the reader ----------
+     The rail line is a pure function of scroll position, so the marker a
+     reader has reached is always the marker the line ends on. */
+  var rails = document.querySelectorAll(".process-rail ol");
+
+  if (rails.length) {
+    if (reduceMotion || !("requestAnimationFrame" in window)) {
+      Array.prototype.forEach.call(rails, function (rail) {
+        rail.style.setProperty("--rail", "1");
+        Array.prototype.forEach.call(rail.querySelectorAll(".rail-step"), function (step) {
+          step.classList.add("is-drawn");
+        });
+      });
+    } else {
+      var railQueued = false;
+
+      var drawRail = function () {
+        railQueued = false;
+        var readLine = window.innerHeight * 0.62;
+        var frames = [];
+
+        /* measure every rail and marker first, then write, so the frame never
+           forces a layout read between two style writes */
+        Array.prototype.forEach.call(rails, function (rail) {
+          var box = rail.getBoundingClientRect();
+          if (!box.height) return;
+
+          var steps = rail.querySelectorAll(".rail-step");
+          var tops = Array.prototype.map.call(steps, function (step) {
+            var num = step.querySelector(".rail-num");
+            return num ? num.getBoundingClientRect().top : Infinity;
+          });
+
+          frames.push({ rail: rail, top: box.top, height: box.height, steps: steps, tops: tops });
+        });
+
+        frames.forEach(function (frame) {
+          var progress = (readLine - frame.top) / frame.height;
+          progress = Math.max(0, Math.min(1, progress));
+          frame.rail.style.setProperty("--rail", progress.toFixed(3));
+
+          Array.prototype.forEach.call(frame.steps, function (step, i) {
+            step.classList.toggle("is-drawn", frame.tops[i] < readLine);
+          });
+        });
+      };
+
+      var queueRail = function () {
+        if (railQueued) return;
+        railQueued = true;
+        window.requestAnimationFrame(drawRail);
+      };
+
+      queueRail();
+      window.addEventListener("scroll", queueRail, { passive: true });
+      window.addEventListener("resize", queueRail);
+    }
+  }
+
+  /* ---------- Key numbers: count up, then settle ----------
+     Structural counts only (pillars, stages, boundaries), read from the
+     markup so the displayed value always matches the page. Eased out, one
+     number starting slightly after the last. */
+  var counters = document.querySelectorAll("[data-count]");
+
+  if (counters.length) {
+    var countUp = function (el) {
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      if (!isFinite(target)) return;
+
+      var start = null;
+      var tick = function (now) {
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / 900);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) window.requestAnimationFrame(tick);
+        else el.textContent = String(target);
+      };
+      window.requestAnimationFrame(tick);
+    };
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(counters, function (el) {
+        el.textContent = el.getAttribute("data-count");
+      });
+    } else {
+      var countObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            countObserver.unobserve(el);
+            window.setTimeout(function () { countUp(el); }, parseInt(el.dataset.countDelay, 10) || 0);
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      Array.prototype.forEach.call(counters, function (el, i) {
+        el.dataset.countDelay = String(i * 140);
+        el.textContent = "0";
+        countObserver.observe(el);
+      });
+    }
+  }
+
   /* ---------- Insights category filter ---------- */
   var filterRow = document.querySelector("[data-filter-row]");
   if (filterRow) {
@@ -252,5 +358,33 @@
 
       form.reset();
     });
+  }
+
+  /* ---------- Reduced motion, switched on live ----------
+     If the setting changes mid-session, settle everything into its final
+     state instead of replaying or dropping it. */
+  if (window.matchMedia) {
+    var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    var settleMotion = function (event) {
+      if (!event.matches) return;
+
+      Array.prototype.forEach.call(revealItems, function (el) {
+        el.classList.add("is-in");
+      });
+
+      Array.prototype.forEach.call(rails, function (rail) {
+        rail.style.setProperty("--rail", "1");
+        Array.prototype.forEach.call(rail.querySelectorAll(".rail-step"), function (step) {
+          step.classList.add("is-drawn");
+        });
+      });
+
+      Array.prototype.forEach.call(counters, function (el) {
+        el.textContent = el.getAttribute("data-count");
+      });
+    };
+
+    if (motionQuery.addEventListener) motionQuery.addEventListener("change", settleMotion);
   }
 })();

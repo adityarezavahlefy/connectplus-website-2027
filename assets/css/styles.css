@@ -2715,3 +2715,121 @@ body.editorial-page .cards-ruled .card {
 body.editorial-page .cards-ruled .card:hover { transform: none; box-shadow: none; }
 body.editorial-page .cards-ruled .card h3 { transition: color 0.2s var(--ease); }
 body.editorial-page .cards-ruled .card:hover h3 { color: #0d6474; }
+
+/* ---------- Data & process motion ----------
+   Adapted from the installed data-animation and short-form packs for a
+   static page. The static frame is laid out first; motion only decides
+   when each part appears. Counters settle on structural counts that the
+   page itself can prove, never on market figures. */
+
+/* numbers hold their width while a count-up runs */
+.stats-row .stat strong { font-variant-numeric: tabular-nums; }
+
+/* process rail: the line draws to wherever the reader has reached, and
+   each marker activates as the line arrives at it */
+.process-rail ol { --rail: 1; }
+.js .process-rail ol { --rail: 0; }
+.process-rail ol::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 6px;
+  bottom: 26px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(56, 200, 230, 0.9), rgba(56, 200, 230, 0.32));
+  transform: scaleY(var(--rail));
+  transform-origin: top center;
+}
+.rail-step .rail-num {
+  transition: border-color 320ms var(--ease-out), color 320ms var(--ease-out);
+}
+.rail-step.is-drawn .rail-num { border-color: rgba(56, 200, 230, 0.7); }
+
+/* stage owner labels arrive as lower thirds: a wipe from the left, on the
+   same curve as the rest of the page, after the stage has settled */
+@media (prefers-reduced-motion: no-preference) {
+  .js body.editorial-page .stage .stage-owner {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 560ms var(--ease-out) 240ms;
+  }
+  .js body.editorial-page .stage.is-in .stage-owner { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .process-rail ol { --rail: 1; }
+  .js body.editorial-page .stage .stage-owner { clip-path: none; }
+}
+@media (max-width: 620px) {
+  .process-rail ol::after { left: 15px; }
+}
+
+/* ---------- Web motion polish ----------
+   Applied from the installed web-animation set. SVG draws itself, button
+   glow moves to the compositor, presses answer instantly, and the
+   reduced-motion layer softens instead of killing every transition. */
+
+/* hero network: the line draws on, then the nodes settle into place */
+.hero-visual .net path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: net-draw 1500ms var(--ease-out) 700ms forwards;
+}
+.hero-visual .net circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: net-node 480ms var(--ease-out) forwards;
+}
+.hero-visual .net circle:nth-of-type(1) { animation-delay: 1420ms; }
+.hero-visual .net circle:nth-of-type(2) { animation-delay: 1540ms; }
+.hero-visual .net circle:nth-of-type(3) { animation-delay: 1660ms; }
+.hero-visual .net circle:nth-of-type(4) { animation-delay: 1780ms; }
+.hero-visual .net circle:nth-of-type(5) { animation-delay: 1900ms; }
+@keyframes net-draw { to { stroke-dashoffset: 0; } }
+@keyframes net-node { to { transform: scale(1); } }
+
+/* primary button glow painted once on a pseudo element, faded in, so hover
+   does not repaint a blurred shadow every frame */
+.btn { position: relative; }
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 30px -10px rgba(56, 200, 230, 0.75);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+  pointer-events: none;
+}
+.btn--primary:hover::after { opacity: 1; }
+.btn--primary:hover { box-shadow: none; }
+
+/* a press should answer before the eye finishes the hover ease */
+.btn:active { transition-duration: 90ms; }
+
+/* tiered reduced motion: keep colour and opacity feedback, drop the travel */
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual .net path,
+  .hero-visual .net circle { animation: none; }
+  .hero-visual .net path { stroke-dashoffset: 0; }
+  .hero-visual .net circle { transform: none; }
+
+  .btn,
+  .btn::after,
+  .text-link,
+  .chip,
+  .card,
+  .field input,
+  .field select,
+  .field textarea {
+    transition-property: color, background-color, border-color, opacity !important;
+    transition-duration: 150ms !important;
+    transition-timing-function: var(--ease) !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .card:hover,
+  .pillar:hover,
+  .article-card:hover { transform: none !important; }
+}
