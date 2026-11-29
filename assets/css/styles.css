@@ -1243,19 +1243,80 @@ section { position: relative; }
   color: rgba(255, 255, 255, 0.45);
 }
 
-/* ---------- Reveal motion ---------- */
+/* ---------- Reveal motion ----------
+   Sections assemble as they enter the viewport, in a fixed reading order:
+   the rule above the section draws across, the label lands, the title rises
+   out of its own mask, the note follows, then the body blocks stack up one
+   after another. Travel stays small and the curve stays slow, so the page
+   still reads as a quiet editorial document rather than a slideshow. */
 
 /* Hidden state is applied only when scripting is available, so content is
    never stranded behind an animation that failed to run. */
 .reveal {
-  transition: opacity 620ms var(--ease), transform 620ms var(--ease);
+  transition: opacity 700ms var(--ease-out), transform 820ms var(--ease-out);
 }
-.js .reveal { opacity: 0; transform: translateY(18px); }
+.js .reveal { opacity: 0; transform: translateY(30px); }
 .js .reveal.is-in { opacity: 1; transform: none; }
+
+/* the hairline a section header sits on draws itself first */
+html.js body.editorial-page .section-head.reveal {
+  position: relative;
+  border-top-color: transparent;
+}
+html.js body.editorial-page .section-head.reveal::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 1px;
+  background: var(--border);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 820ms var(--ease-out);
+}
+html.js body.editorial-page .bg-dark .section-head.reveal::before,
+html.js body.editorial-page .bg-slate .section-head.reveal::before {
+  background: rgba(255, 255, 255, 0.16);
+}
+html.js body.editorial-page .section-head.reveal.is-in::before { transform: scaleX(1); }
+
+/* the header holds still; label, title and note land in that order */
+.js .section-head.reveal { opacity: 1; transform: none; transition: none; }
+.js .section-head.reveal .eyebrow,
+.js .section-head.reveal h2,
+.js .section-head.reveal .lede {
+  opacity: 0;
+  transition: opacity 620ms var(--ease-out), transform 780ms var(--ease-out),
+    clip-path 900ms var(--ease-out);
+}
+.js .section-head.reveal .eyebrow { transform: translateY(14px); transition-delay: 90ms; }
+.js .section-head.reveal .lede { transform: translateY(16px); transition-delay: 340ms; }
+
+/* the title rises inside its own opening mask, the way an editorial title lands */
+.js .section-head.reveal h2 {
+  transform: translateY(0.22em);
+  clip-path: inset(-0.25em 0 100% 0);
+  transition-delay: 200ms;
+}
+.js .section-head.reveal.is-in .eyebrow,
+.js .section-head.reveal.is-in .lede { opacity: 1; transform: none; }
+.js .section-head.reveal.is-in h2 {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-0.25em 0 -0.25em 0);
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .js .section-head.reveal .eyebrow,
+  .js .section-head.reveal h2,
+  .js .section-head.reveal .lede {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  html.js body.editorial-page .section-head.reveal::before { transform: scaleX(1); }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 

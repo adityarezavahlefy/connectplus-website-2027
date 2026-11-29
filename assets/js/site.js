@@ -44,7 +44,8 @@
 
   /* ---------- Scroll reveals ----------
      Elements reveal once and stay revealed; scrolling back up never replays
-     them. Stagger is computed per parent so rows cascade naturally. */
+     them. Stagger is counted per section in reading order, so a whole section
+     assembles top to bottom instead of every block popping at once. */
   var revealItems = document.querySelectorAll(".reveal");
 
   if (revealItems.length) {
@@ -55,10 +56,10 @@
     } else {
       var seen = new Map();
       Array.prototype.forEach.call(revealItems, function (el) {
-        var parent = el.parentElement;
-        var index = seen.get(parent) || 0;
-        el.style.transitionDelay = Math.min(index, 4) * 70 + "ms";
-        seen.set(parent, index + 1);
+        var section = el.closest ? el.closest("section") : null;
+        var index = seen.get(section) || 0;
+        el.style.transitionDelay = Math.min(index, 6) * 110 + "ms";
+        seen.set(section, index + 1);
       });
 
       var observer = new IntersectionObserver(
