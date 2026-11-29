@@ -8,7 +8,26 @@
   /* Signals the inline guard in <head> that motion is wired up. */
   window.__cpMotion = true;
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ?motion=on asks for the animated version even when the system asks for
+     less motion, so the page can be shown without changing a device setting. */
+  var forceMotion = /[?&]motion=on\b/.test(window.location.search);
+  var reduceMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches && !forceMotion;
+
+  /* keep the switch on while moving between pages */
+  if (forceMotion) {
+    Array.prototype.forEach.call(
+      document.querySelectorAll('a[href$=".html"], a[href="/"]'),
+      function (link) {
+        var href = link.getAttribute("href");
+        if (!href || link.target) return;
+        link.setAttribute(
+          "href",
+          href + (href.indexOf("?") === -1 ? "?motion=on" : "&motion=on")
+        );
+      }
+    );
+  }
 
   /* ---------- Mobile navigation ---------- */
   var toggle = document.getElementById("nav-toggle");
@@ -368,7 +387,7 @@
     var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     var settleMotion = function (event) {
-      if (!event.matches) return;
+      if (!event.matches || forceMotion) return;
 
       Array.prototype.forEach.call(revealItems, function (el) {
         el.classList.add("is-in");
@@ -386,6 +405,13 @@
       });
     };
 
-    if (motionQuery.addEventListener) motionQuery.addEventListener("change", settleMotion);
+    var syncMotionClass = function (event) {
+      document.documentElement.classList.toggle("motion", !event.matches || forceMotion);
+    };
+
+    if (motionQuery.addEventListener) {
+      motionQuery.addEventListener("change", settleMotion);
+      motionQuery.addEventListener("change", syncMotionClass);
+    }
   }
 })();
