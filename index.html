@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -66,12 +66,12 @@
           </a>
           <a class="btn btn--ghost-light" href="how-it-works.html">See the Full Process</a>
         </div>
-        <div class="hero-meta hero-fade" style="--d:580ms">
-          <span>Presence &amp; Branding</span>
-          <span>Content System</span>
-          <span>ICP Connections</span>
-          <span>Organic Engagement</span>
-        </div>
+        <ol class="hero-index hero-fade" style="--d:580ms">
+          <li><a href="services.html#presence"><span class="n">01</span><span class="t">Presence &amp; Branding</span></a></li>
+          <li><a href="services.html#content"><span class="n">02</span><span class="t">Content System</span></a></li>
+          <li><a href="services.html#icp"><span class="n">03</span><span class="t">ICP Connections</span></a></li>
+          <li><a href="services.html#engagement"><span class="n">04</span><span class="t">Organic Engagement</span></a></li>
+        </ol>
       </div>
 
       <div class="hero-visual" aria-hidden="true">
@@ -156,38 +156,38 @@
         <p class="lede">Before a prospect responds to your sales team, they may already have formed an impression of your business. An incomplete profile, inconsistent content, and limited professional visibility can make it harder to establish credibility.</p>
       </div>
 
-      <div class="grid-4">
-        <article class="card card--hover reveal">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg>
-          </div>
-          <h3>An Unclear Presence</h3>
-          <p>A profile that describes a job title instead of a value proposition leaves the decision-maker without a reason to remember you.</p>
-        </article>
-
-        <article class="card card--hover reveal">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 13h8M8 16.5h5"/></svg>
-          </div>
-          <h3>No Content Strategy</h3>
-          <p>Occasional posting without pillars, cadence, or point of view reads as activity rather than authority.</p>
-        </article>
-
-        <article class="card card--hover reveal">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17" opacity=".5"/><circle cx="12" cy="12" r="2.4"/></svg>
-          </div>
-          <h3>Limited Visibility</h3>
-          <p>If the right decision-makers never encounter your perspective, your sales team starts every conversation as a stranger.</p>
-        </article>
-
-        <article class="card card--hover reveal">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="9" r="2.2"/><circle cx="11" cy="17" r="2.4"/><path d="M9 8.2l5.6.6M8.4 9.2l2 5.4M15.6 10.8l-3.6 4.4" opacity=".6"/></svg>
-          </div>
-          <h3>A Network Off-Profile</h3>
-          <p>A professional network built from past roles rather than the ideal customer profile limits who sees and shares your work.</p>
-        </article>
+      <div class="issue-spread reveal">
+        <p class="issue-lead">A decision-maker forms an opinion before your sales team sends anything: the profile, the feed, the network.</p>
+        <ul class="issue-rows">
+          <li>
+            <span class="issue-num">01</span>
+            <div>
+              <h3>An Unclear Presence</h3>
+              <p>A profile that describes a job title instead of a value proposition leaves the decision-maker without a reason to remember you.</p>
+            </div>
+          </li>
+          <li>
+            <span class="issue-num">02</span>
+            <div>
+              <h3>No Content Strategy</h3>
+              <p>Occasional posting without pillars, cadence, or point of view reads as activity rather than authority.</p>
+            </div>
+          </li>
+          <li>
+            <span class="issue-num">03</span>
+            <div>
+              <h3>Limited Visibility</h3>
+              <p>If the right decision-makers never encounter your perspective, your sales team starts every conversation as a stranger.</p>
+            </div>
+          </li>
+          <li>
+            <span class="issue-num">04</span>
+            <div>
+              <h3>A Network Off-Profile</h3>
+              <p>A professional network built from past roles rather than the ideal customer profile limits who sees and shares your work.</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -203,8 +203,8 @@
         <p class="lede">Four connected pillars that make your business credible, consistent, connected, and visible. None of it goes out before the foundation is in place.</p>
       </div>
 
-      <div class="pillars">
-        <article class="pillar reveal">
+      <div class="pillars pillars--editorial">
+        <article class="pillar pillar--row pillar--lead reveal">
           <div class="pillar-head">
             <span class="pillar-index">01</span>
             <h3>LinkedIn Presence &amp; Branding</h3>
@@ -260,7 +260,7 @@
           <a class="text-link" href="services.html#content">View the service</a>
         </article>
 
-        <article class="pillar reveal">
+        <article class="pillar pillar--bare reveal">
           <div class="pillar-head">
             <span class="pillar-index">03</span>
             <h3>ICP Research &amp; Connection Building</h3>
@@ -294,7 +294,7 @@
           <a class="text-link" href="services.html#icp">View the service</a>
         </article>
 
-        <article class="pillar reveal">
+        <article class="pillar pillar--row pillar--dark reveal">
           <div class="pillar-head">
             <span class="pillar-index">04</span>
             <h3>Organic Engagement</h3>
@@ -336,35 +336,37 @@
         <p class="lede">A clear sequence: we build the infrastructure, then hand the conversation to your team. Every step has a defined owner.</p>
       </div>
 
-      <div class="process reveal">
-        <div class="process-step">
-          <div class="dot">01</div>
-          <h4>Build Your Presence</h4>
-          <p>Optimize your LinkedIn profile, banner, company page and positioning.</p>
-        </div>
-        <div class="process-step">
-          <div class="dot">02</div>
-          <h4>Establish Your Authority</h4>
-          <p>Create and publish strategic content consistently.</p>
-        </div>
-        <div class="process-step">
-          <div class="dot">03</div>
-          <h4>Connect With Your ICP</h4>
-          <p>Research relevant decision-makers and build a targeted professional network.</p>
-        </div>
-        <div class="process-step">
-          <div class="dot">04</div>
-          <h4>Stay Visible</h4>
-          <p>Take part in the threads your ICP already reads, with comments that add to them.</p>
-        </div>
-        <div class="process-step process-step--last">
-          <div class="dot">05</div>
-          <h4>Your Team Takes Over</h4>
-          <p>Your sales team continues the conversation and manages the sales process.</p>
-        </div>
+      <div class="process-rail reveal">
+        <ol>
+          <li class="rail-step">
+            <span class="rail-num">01</span>
+            <h3>Build Your Presence</h3>
+            <p>Optimize your LinkedIn profile, banner, company page and positioning.</p>
+          </li>
+          <li class="rail-step">
+            <span class="rail-num">02</span>
+            <h3>Establish Your Authority</h3>
+            <p>Create and publish strategic content consistently.</p>
+          </li>
+          <li class="rail-step">
+            <span class="rail-num">03</span>
+            <h3>Connect With Your ICP</h3>
+            <p>Research relevant decision-makers and build a targeted professional network.</p>
+          </li>
+          <li class="rail-step">
+            <span class="rail-num">04</span>
+            <h3>Stay Visible</h3>
+            <p>Take part in the threads your ICP already reads, with comments that add to them.</p>
+          </li>
+          <li class="rail-step rail-step--handover">
+            <span class="rail-num">05</span>
+            <h3>Your Team Takes Over</h3>
+            <p>Your sales team continues the conversation and manages the sales process.</p>
+          </li>
+        </ol>
       </div>
 
-      <div class="mt-0" style="margin-top:44px;display:flex;flex-wrap:wrap;gap:12px;">
+      <div class="process-cta">
         <a class="btn btn--primary" href="how-it-works.html">See the full process</a>
       </div>
     </div>
@@ -394,42 +396,42 @@
           <li>
             <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
             <div>
-              <h4>Strategic Positioning Before Execution</h4>
+              <h3>Strategic Positioning Before Execution</h3>
               <p>Every profile, post and connection request starts from a clear point of view about who you serve and why you matter to them.</p>
             </div>
           </li>
           <li>
             <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
             <div>
-              <h4>Professional Branding That Builds Credibility</h4>
+              <h3>Professional Branding That Builds Credibility</h3>
               <p>Consistent visual and verbal identity across personal profiles and company pages, designed for a senior B2B audience.</p>
             </div>
           </li>
           <li>
             <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
             <div>
-              <h4>Content Designed Around Your Target Audience</h4>
+              <h3>Content Designed Around Your Target Audience</h3>
               <p>Pillars, formats and topics chosen for the people you want to reach, not for vanity engagement.</p>
             </div>
           </li>
           <li>
             <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
             <div>
-              <h4>Relevant Professional Connections</h4>
+              <h3>Relevant Professional Connections</h3>
               <p>A network built from research against your ideal customer profile, not accumulated by chance.</p>
             </div>
           </li>
           <li>
             <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
             <div>
-              <h4>Organic Engagement That Supports Visibility</h4>
-              <p>Meaningful participation in the conversations your ICP already cares about, on a consistent rhythm.</p>
+              <h3>Organic Engagement That Supports Visibility</h3>
+              <p>Participation in the conversations your ICP already cares about, on a consistent rhythm.</p>
             </div>
           </li>
           <li>
             <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
             <div>
-              <h4>Clear Responsibility Boundaries</h4>
+              <h3>Clear Responsibility Boundaries</h3>
               <p>Infrastructure on our side, sales execution on yours. No ambiguity about who owns the conversation.</p>
             </div>
           </li>
