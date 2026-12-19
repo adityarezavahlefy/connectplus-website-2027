@@ -61,6 +61,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://connectplus-website-2027.vercel.app/insights/linkedin-connection-requests-without-a-note.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://connectplus-website-2027.vercel.app/contact.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
