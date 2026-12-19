@@ -1,0 +1,48 @@
+name: Publish approved articles
+
+on:
+  schedule:
+    # Every day at 06:00 UTC = 13:00 WIB (Indonesia time)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check only. Do not publish or save changes."
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-approved-articles
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the website files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build articles that are due today
+        run: python3 scripts/publish_articles.py ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Save and push changes
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "ConnectPlus Publisher"
+          git config user.email "actions@users.noreply.github.com"
+          git add insights insights.html sitemap.xml content
+          if git diff --cached --quiet; then
+            echo "No changes to save."
+            exit 0
+          fi
+          git commit -m "Publish approved Insights articles"
+          git pull --rebase --autostash origin main
+          git push
