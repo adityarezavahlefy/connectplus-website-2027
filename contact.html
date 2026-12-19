@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>var d=document.documentElement;d.classList.add("js");if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]motion=on\b/.test(location.search))d.classList.add("motion");setTimeout(function(){if(!window.__cpMotion)d.classList.remove("js")},3000);</script>
+<script>var d=document.documentElement;d.classList.add("js","motion");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]motion=on\b/.test(location.search))d.classList.add("reduce");setTimeout(function(){if(!window.__cpMotion)d.classList.remove("js","motion","reduce")},3000);</script>
 <title>Contact: ConnectPlus | Let's Build Your LinkedIn Foundation</title>
 <meta name="description" content="Tell us about your business, your target audience and what you want to improve on LinkedIn. Start a conversation with ConnectPlus.">
 <meta property="og:type" content="website">

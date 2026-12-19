@@ -1306,22 +1306,26 @@ html.js body.editorial-page .section-head.reveal.is-in::before { transform: scal
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not(.motion) { scroll-behavior: auto; }
-  html:not(.motion) .reveal { opacity: 1; transform: none; transition: none; }
-  html:not(.motion) .js .section-head.reveal .eyebrow,
-  html:not(.motion) .js .section-head.reveal h2,
-  html:not(.motion) .js .section-head.reveal .lede {
-    opacity: 1;
+  html.reduce { scroll-behavior: auto; }
+
+  /* softer tier: the page still settles in as the reader scrolls, but by
+     opacity alone. No travel, no masking, no looping movement. */
+  html.reduce .reveal { transition: opacity 520ms var(--ease-out); }
+  html.reduce.js .reveal { transform: none; }
+
+  html.reduce.js body.editorial-page .section-head.reveal::before {
+    transform: scaleX(1);
+    opacity: 0;
+    transition: opacity 520ms var(--ease-out);
+  }
+  html.reduce.js body.editorial-page .section-head.reveal.is-in::before { opacity: 1; }
+
+  html.reduce.js .section-head.reveal .eyebrow,
+  html.reduce.js .section-head.reveal h2,
+  html.reduce.js .section-head.reveal .lede {
     transform: none;
     clip-path: none;
-    transition: none;
-  }
-  html:not(.motion) .js body.editorial-page .section-head.reveal::before { transform: scaleX(1); }
-  html:not(.motion) *,
-  html:not(.motion) *::before,
-  html:not(.motion) *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+    transition: opacity 560ms var(--ease-out);
   }
 }
 
@@ -1758,8 +1762,8 @@ html.js body.editorial-page .section-head.reveal.is-in::before { transform: scal
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not(.motion) .hero-visual .float-post,
-  html:not(.motion) .hero-visual .float-chip { animation: none; }
+  html.reduce .hero-visual .float-post,
+  html.reduce .hero-visual .float-chip { animation: none; }
 }
 
 /* Layered mockup composition */
@@ -1972,40 +1976,40 @@ html.js body.editorial-page .section-head.reveal.is-in::before { transform: scal
 .h-line > span { display: block; }
 
 /* ---------- Motion gate ----------
-   Rules that add motion are keyed to html.motion, which the head script sets
-   when the system allows motion or when the page is opened with ?motion=on.
-   Rules that remove motion are keyed to html:not(.motion), so the switch can
-   ask for the full version on a machine set to reduce motion, and the two sets
-   never fight each other. */
+   Motion is on for every visitor: the head script always adds html.motion
+   when scripting is available. When the system asks for reduced motion it
+   also adds html.reduce, and the softer tier near the end of this file swaps
+   travel, masking and loops for plain fades. ?motion=on skips the softer
+   tier and shows the full version. */
 
-html.motion .js .hero-title .h-line > span {
+html.motion.js .hero-title .h-line > span {
   transform: translateY(110%);
   animation: line-rise 850ms var(--ease-out) both;
 }
-html.motion .js .hero-title .h-line:nth-child(1) > span { animation-delay: 80ms; }
-html.motion .js .hero-title .h-line:nth-child(2) > span { animation-delay: 200ms; }
+html.motion.js .hero-title .h-line:nth-child(1) > span { animation-delay: 80ms; }
+html.motion.js .hero-title .h-line:nth-child(2) > span { animation-delay: 200ms; }
 
-html.motion .js .hero-fade {
+html.motion.js .hero-fade {
   opacity: 0;
   animation: fade-up 700ms var(--ease-out) both;
   animation-delay: var(--d, 220ms);
 }
 
-html.motion .js .hero-visual {
+html.motion.js .hero-visual {
   opacity: 0;
   animation: visual-in 950ms var(--ease-out) both 400ms;
 }
 
 /* one controlled highlight on a key interface detail */
-html.motion .js .hero-visual .li-btn--pulse {
+html.motion.js .hero-visual .li-btn--pulse {
   animation: btn-pulse 2200ms var(--ease-out) 1700ms 1;
 }
 
 /* inner pages */
-html.motion .js .page-head .eyebrow { opacity: 0; animation: fade-up 600ms var(--ease-out) both 60ms; }
-html.motion .js .page-head h1 { opacity: 0; animation: fade-up 800ms var(--ease-out) both 140ms; }
-html.motion .js .page-head .lede { opacity: 0; animation: fade-up 700ms var(--ease-out) both 300ms; }
-html.motion .js .page-head .hero-meta { opacity: 0; animation: fade-up 700ms var(--ease-out) both 420ms; }
+html.motion.js .page-head .eyebrow { opacity: 0; animation: fade-up 600ms var(--ease-out) both 60ms; }
+html.motion.js .page-head h1 { opacity: 0; animation: fade-up 800ms var(--ease-out) both 140ms; }
+html.motion.js .page-head .lede { opacity: 0; animation: fade-up 700ms var(--ease-out) both 300ms; }
+html.motion.js .page-head .hero-meta { opacity: 0; animation: fade-up 700ms var(--ease-out) both 420ms; }
 
 @keyframes line-rise {
   from { transform: translateY(110%); }
@@ -2092,26 +2096,26 @@ html.motion .js .page-head .hero-meta { opacity: 0; animation: fade-up 700ms var
   .process-step::after { display: none; }
 }
 
-html.motion .js .process .process-step { opacity: 0; }
-html.motion .js .process .dot { opacity: 0; }
+html.motion.js .process .process-step { opacity: 0; }
+html.motion.js .process .dot { opacity: 0; }
 
-html.motion .js .process.is-in .process-step {
+html.motion.js .process.is-in .process-step {
   animation: step-in 550ms var(--ease-out) both;
   animation-delay: var(--s, 0ms);
 }
-html.motion .js .process.is-in .dot {
+html.motion.js .process.is-in .dot {
   animation: dot-in 420ms var(--ease-out) both;
   animation-delay: calc(var(--s, 0ms) + 60ms);
 }
-html.motion .js .process.is-in .process-step::after {
+html.motion.js .process.is-in .process-step::after {
   animation: line-draw 900ms var(--ease-out) both;
   animation-delay: calc(var(--s, 0ms) + 120ms);
 }
-html.motion .js .process.is-in .process-step::before {
+html.motion.js .process.is-in .process-step::before {
   animation: fade-in 400ms var(--ease-out) both;
   animation-delay: calc(var(--s, 0ms) + 640ms);
 }
-html.motion .js .process.is-in .process-step--last .dot::after { animation: ring-in 600ms var(--ease-out) both; }
+html.motion.js .process.is-in .process-step--last .dot::after { animation: ring-in 600ms var(--ease-out) both; }
 
 @keyframes step-in {
   from { opacity: 0; transform: translateY(12px); }
@@ -2132,6 +2136,18 @@ html.motion .js .process.is-in .process-step--last .dot::after { animation: ring
 @keyframes ring-in {
   from { opacity: 0; transform: scale(0.7); }
   to { opacity: 0.45; transform: none; }
+}
+
+/* softer tier for the process: steps and dots fade in, no travel or scale */
+@media (prefers-reduced-motion: reduce) {
+  html.reduce.js .process.is-in .process-step,
+  html.reduce.js .process.is-in .dot,
+  html.reduce.js .process.is-in .process-step::after,
+  html.reduce.js .process.is-in .process-step::before {
+    animation-name: fade-in;
+  }
+  html.reduce.js .process.is-in .process-step--last .dot::after { animation: none; }
+  html.reduce.js .process .dot { transform: none; }
 }
 
 /* ---------- Micro-interactions ---------- */
@@ -2817,15 +2833,15 @@ body.editorial-page .cards-ruled .card:hover h3 { color: #0d6474; }
 
 /* stage owner labels arrive as lower thirds: a wipe from the left, on the
    same curve as the rest of the page, after the stage has settled */
-html.motion .js body.editorial-page .stage .stage-owner {
+html.motion.js body.editorial-page .stage .stage-owner {
   clip-path: inset(0 100% 0 0);
   transition: clip-path 560ms var(--ease-out) 240ms;
 }
-html.motion .js body.editorial-page .stage.is-in .stage-owner { clip-path: inset(0 0 0 0); }
+html.motion.js body.editorial-page .stage.is-in .stage-owner { clip-path: inset(0 0 0 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not(.motion) .js .process-rail ol { --rail: 1; }
-  html:not(.motion) .js body.editorial-page .stage .stage-owner { clip-path: none; }
+  html.reduce.js .process-rail ol { --rail: 1; }
+  html.reduce.js body.editorial-page .stage .stage-owner { clip-path: none; }
 }
 @media (max-width: 620px) {
   .process-rail ol::after { left: 15px; }
@@ -2877,29 +2893,70 @@ html.motion .js body.editorial-page .stage.is-in .stage-owner { clip-path: inset
 
 /* tiered reduced motion: keep colour and opacity feedback, drop the travel */
 @media (prefers-reduced-motion: reduce) {
-  html:not(.motion) .hero-visual .net path,
-  html:not(.motion) .hero-visual .net circle { animation: none; }
-  html:not(.motion) .hero-visual .net path { stroke-dashoffset: 0; }
-  html:not(.motion) .hero-visual .net circle { transform: none; }
+  html.reduce .hero-visual .net path,
+  html.reduce .hero-visual .net circle { animation: none; }
+  html.reduce .hero-visual .net path { stroke-dashoffset: 0; }
+  html.reduce .hero-visual .net circle { transform: none; }
 
-  html:not(.motion) .btn,
-  html:not(.motion) .btn::after,
-  html:not(.motion) .text-link,
-  html:not(.motion) .chip,
-  html:not(.motion) .card,
-  html:not(.motion) .field input,
-  html:not(.motion) .field select,
-  html:not(.motion) .field textarea {
+  html.reduce .btn,
+  html.reduce .btn::after,
+  html.reduce .text-link,
+  html.reduce .chip,
+  html.reduce .card,
+  html.reduce .field input,
+  html.reduce .field select,
+  html.reduce .field textarea {
     transition-property: color, background-color, border-color, opacity !important;
     transition-duration: 150ms !important;
     transition-timing-function: var(--ease) !important;
   }
 
-  html:not(.motion) .btn:hover,
-  html:not(.motion) .btn:active,
-  html:not(.motion) .card:hover,
-  html:not(.motion) .pillar:hover,
-  html:not(.motion) .article-card:hover { transform: none !important; }
+  html.reduce .btn:hover,
+  html.reduce .btn:active,
+  html.reduce .card:hover,
+  html.reduce .pillar:hover,
+  html.reduce .article-card:hover { transform: none !important; }
+
+  html.reduce .pillar:hover .li-card,
+  html.reduce .pillar:hover .calendar,
+  html.reduce .pillar:hover .icp-table,
+  html.reduce .pillar:hover .comment-card { transform: none !important; }
+}
+
+/* ---------- Softer motion for reduced-motion settings ----------
+   The OS setting gets the same reading order and the same settled layout,
+   with the movement taken out: elements fade in place, decorative loops
+   and pulse highlights stop, and nothing slides, scales, wipes or counts.
+   ?motion=on skips this tier and shows the full version. */
+
+@media (prefers-reduced-motion: reduce) {
+  html.reduce.js .hero-title .h-line > span {
+    transform: none;
+    animation-name: fade-in;
+    animation-duration: 700ms;
+  }
+  html.reduce.js .hero-title .h-line:nth-child(1) > span { animation-delay: 60ms; }
+  html.reduce.js .hero-title .h-line:nth-child(2) > span { animation-delay: 160ms; }
+
+  html.reduce.js .hero-fade { animation-name: fade-in; animation-duration: 640ms; }
+  html.reduce.js .hero-visual { animation-name: fade-in; animation-duration: 760ms; }
+  html.reduce.js .hero-visual .li-btn--pulse { animation: none; }
+
+  html.reduce.js .page-head .eyebrow,
+  html.reduce.js .page-head h1,
+  html.reduce.js .page-head .lede,
+  html.reduce.js .page-head .hero-meta { animation-name: fade-in; }
+
+  html.reduce [data-stagger] > * {
+    transform: none;
+    transition: opacity 420ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 55ms);
+  }
+  html.reduce.js .underlined::after,
+  html.reduce.js .grunge::before {
+    transform: scaleX(1);
+    transition: none;
+  }
 }
 
 /* ---------- Sample mockup captions ----------

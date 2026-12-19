@@ -8,8 +8,10 @@
   /* Signals the inline guard in <head> that motion is wired up. */
   window.__cpMotion = true;
 
-  /* ?motion=on asks for the animated version even when the system asks for
-     less motion, so the page can be shown without changing a device setting. */
+  /* ?motion=on asks for the full animated version even when the system asks
+     for less motion, so the page can be shown without changing a device
+     setting. Otherwise a reduced-motion setting gets the softer tier: fades
+     and a settled layout, with no travel, loops or counting. */
   var forceMotion = /[?&]motion=on\b/.test(window.location.search);
   var reduceMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches && !forceMotion;
@@ -64,11 +66,13 @@
   /* ---------- Scroll reveals ----------
      Elements reveal once and stay revealed; scrolling back up never replays
      them. Stagger is counted per section in reading order, so a whole section
-     assembles top to bottom instead of every block popping at once. */
+     assembles top to bottom instead of every block popping at once. Under
+     reduced motion the same observer runs; the stylesheet swaps the travel
+     for a plain fade. */
   var revealItems = document.querySelectorAll(".reveal");
 
   if (revealItems.length) {
-    if (reduceMotion || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
       Array.prototype.forEach.call(revealItems, function (el) {
         el.classList.add("is-in");
       });
@@ -128,7 +132,10 @@
 
     var start = function () {
       if (reduceMotion || timer) return;
-      timer = window.setInterval(function () { show(index + 1); }, 4400);
+      timer = window.setInterval(function () {
+        if (reduceMotion) { stop(); return; }
+        show(index + 1);
+      }, 4400);
     };
 
     var stop = function () {
@@ -380,14 +387,18 @@
     });
   }
 
-  /* ---------- Reduced motion, switched on live ----------
-     If the setting changes mid-session, settle everything into its final
-     state instead of replaying or dropping it. */
+  /* ---------- Motion setting, switched on live ----------
+     The full version is always on. If the system setting turns on reduce
+     motion mid-session, switch to the softer tier and settle everything
+     into its final state instead of leaving anything hidden or counting. */
   if (window.matchMedia) {
     var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    var settleMotion = function (event) {
-      if (!event.matches || forceMotion) return;
+    var applyMotionPreference = function (event) {
+      reduceMotion = event.matches && !forceMotion;
+      document.documentElement.classList.toggle("reduce", reduceMotion);
+
+      if (!reduceMotion) return;
 
       Array.prototype.forEach.call(revealItems, function (el) {
         el.classList.add("is-in");
@@ -405,13 +416,8 @@
       });
     };
 
-    var syncMotionClass = function (event) {
-      document.documentElement.classList.toggle("motion", !event.matches || forceMotion);
-    };
-
     if (motionQuery.addEventListener) {
-      motionQuery.addEventListener("change", settleMotion);
-      motionQuery.addEventListener("change", syncMotionClass);
+      motionQuery.addEventListener("change", applyMotionPreference);
     }
   }
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>var d=document.documentElement;d.classList.add("js");if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]motion=on\b/.test(location.search))d.classList.add("motion");setTimeout(function(){if(!window.__cpMotion)d.classList.remove("js")},3000);</script>
+<script>var d=document.documentElement;d.classList.add("js","motion");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]motion=on\b/.test(location.search))d.classList.add("reduce");setTimeout(function(){if(!window.__cpMotion)d.classList.remove("js","motion","reduce")},3000);</script>
 <title>ConnectPlus: Build Trust. Before Outreach.</title>
 <meta name="description" content="ConnectPlus is a B2B LinkedIn infrastructure partner. We build your LinkedIn presence, authority, and relevant professional network before your sales team starts the conversation.">
 <meta property="og:type" content="website">
