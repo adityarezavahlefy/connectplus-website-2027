@@ -520,6 +520,9 @@ def add_card(index_text: str, a: dict) -> str:
     for match in article_re.finditer(index_text):
         heading = re.search(r"<h3>(.*?)</h3>", match.group(0), re.DOTALL)
         if heading and normalize_title(heading.group(1)) == target_title:
+            old_thumb = re.search(r'article-thumb (thumb-[a-z])', match.group(0))
+            if old_thumb:
+                card = card.replace(f'<div class="article-thumb {CATEGORIES[a["category"]]["thumb"]}">', f'<div class="article-thumb {old_thumb.group(1)}">', 1)
             return index_text[:match.start()] + card + index_text[match.end():]
 
     lead_re = re.compile(r'<a class="article-card article-card--lead.*?</a>', re.DOTALL)
