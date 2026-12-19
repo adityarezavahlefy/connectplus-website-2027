@@ -26,6 +26,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://connectplus-website-2027.vercel.app/insights/linkedin-headline-for-b2b-founders.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://connectplus-website-2027.vercel.app/contact.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
